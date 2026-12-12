@@ -7,8 +7,8 @@ inputs:
     description: owner/name of the repository holding the webERP source.
     default: schraj/weberp-legacy
   legacy-ref:
-    description: Branch, tag or commit of the webERP source. The seed was made from this commit (tag v5.0.1).
-    default: 66e8735ee1f6eedf3dd71ef8807d504bc1859710
+    description: Branch, tag or commit in the legacy repository. The default is its copy of webERP v5.0.1 (upstream commit 66e8735), from which the seed was made.
+    default: 406fef8267a416cfd4420b4211c95b981b5fa867
   smoke:
     description: Run scripts/smoke.sh (liveness check only) at the end; the step fails if any check fails.
     default: 'true'
