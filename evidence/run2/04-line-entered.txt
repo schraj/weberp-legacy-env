@@ -1,0 +1,55 @@
+http://127.0.0.1:18490/SelectOrderItems.php?identifier=1796810400
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Select Order Items
+×
+WARNING Report : Limited receiving hours
+
+ Order for customer : CUST007 Customer Name: Victory Products Retail
+
+Default Options (can be modified during order):
+Deliver To: Victory Products Retail - Branch 2 From Location: Main Warehouse
+Sales Type/Price List: Government/Institutional
+Terms: Net 30 Days
+Quantity (required) - Enter the number of units ordered. Price (required) - Enter the unit price. Discount (optional) - Enter a percentage discount. GP% (optional) - Enter a percentage Gross Profit (GP) to add to the unit cost. Due Date (optional) - Enter a date for delivery.
+
+
+
+Item Code	Item Description	Quantity	QOH	Unit	Price	Discount	GP %	Total	Due Date	 
+FOOD-0002	Commercial Pasta		900	box				2,091.16		Delete
+Narrative:
+
+TOTAL Excl Tax/Freight	2,091.16
+Total Weight:	41.91	Total Volume:	199.66
+
+
+ 
+
+
+Use this screen for the Quick Entry of products to be ordered
+
+
+Part Code	Quantity	Due Date
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+
+
+ 
+
+
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

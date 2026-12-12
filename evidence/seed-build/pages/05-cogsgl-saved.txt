@@ -1,0 +1,192 @@
+http://127.0.0.1:18490/COGSGLPostings.php
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Cost Of Sales GL Postings Set Up
+×
+INFORMATION Message : Cost of sales GL posting code has been updated
+
+ Cost Of Sales GL Postings Set Up
+
+Area	Stock Category	Sales Type	GL Account	
+AN	ANY	AN	Cost of Goods Sold - Products	Edit	Delete
+Select criteria for COGS posting
+Area:
+Any Other
+Central Region
+Eastern Region
+International
+Northern Region
+Southern Region
+Western Region
+Select the area to be used in this group. To cover all areas just select Any Other
+Stock Category:
+Any Other
+Components
+Finished Goods
+Packaging
+Raw Materials
+Services
+Tools & Equipment
+Sales Type / Price List:
+Any Other
+Distributor
+Export
+Government/Institutional
+Online Sales
+Retail
+Wholesale
+Post to GL account:
+1 - Default Sales/Discounts
+4000 - Product Sales - Domestic
+4010 - Product Sales - Export
+4020 - Product Sales - Online
+4100 - Sales Returns & Allowances
+4110 - Sales Discounts
+4120 - Volume Rebates
+4130 - Promotional Discounts
+4030 - Service Revenue
+4040 - Installation Revenue
+4050 - Maintenance & Support Revenue
+4060 - Consulting Revenue
+4070 - Subscription Revenue
+4080 - License Fees
+4090 - Rental Income
+4200 - Freight & Shipping Income
+4210 - Late Payment Fees
+4220 - Interest Income
+4230 - Dividend Income
+4240 - Gain on Sale of Assets
+4250 - Foreign Exchange Gains
+4260 - Commission Income
+4270 - Miscellaneous Income
+8000 - Other Income
+5000 - Cost of Goods Sold - Products
+5010 - Purchases - Raw Materials
+5020 - Purchases - Components
+5030 - Purchases - Finished Goods
+5040 - Purchase Returns & Allowances
+5050 - Purchase Discounts
+5400 - Inventory Shrinkage
+5410 - Inventory Obsolescence
+5420 - Inventory Write-Offs
+5430 - Foreign Exchange Losses - Purchases
+5100 - Direct Labor - Manufacturing
+5110 - Direct Labor - Assembly
+5120 - Direct Labor - Overtime
+5130 - Direct Labor - Benefits
+5140 - Contract Labor - Production
+5200 - Factory Overhead - Supplies
+5210 - Factory Overhead - Utilities
+5220 - Factory Overhead - Maintenance
+5230 - Factory Overhead - Rent
+5240 - Factory Overhead - Depreciation
+5250 - Quality Control Costs
+5260 - Waste & Spoilage
+5060 - Freight Inbound
+5070 - Customs & Duties
+5300 - Freight Out - Shipping Costs
+5310 - Delivery Expenses
+5320 - Packaging Costs
+5330 - Warehouse Costs
+6100 - Sales Salaries
+6110 - Sales Commissions
+6120 - Sales Bonuses
+6130 - Sales Employee Benefits
+6140 - Sales Payroll Taxes
+6200 - Sales Travel Expenses
+6210 - Sales Entertainment
+6220 - Sales Meeting Expenses
+6230 - Sales Supplies
+6240 - Sales Training
+6250 - Customer Service Expenses
+6260 - Sales Office Rent
+6270 - Sales Vehicle Expenses
+6280 - Credit Card Processing Fees
+6290 - Bad Debt Expense
+6000 - Advertising - Online
+6010 - Advertising - Print Media
+6020 - Advertising - Radio & TV
+6030 - Trade Shows & Exhibitions
+6040 - Promotional Materials
+6050 - Marketing Campaigns
+6060 - Public Relations
+6070 - Website & SEO
+6080 - Social Media Marketing
+7000 - Officer Salaries
+7010 - Administrative Salaries
+7020 - Office Salaries
+7030 - Management Bonuses
+7040 - Employee Benefits - Admin
+7050 - Payroll Taxes - Admin
+7060 - Workers Compensation Insurance
+7070 - Employee Training & Development
+7080 - Recruitment Expenses
+7100 - Rent - Office
+7110 - Rent - Equipment
+7120 - Utilities - Electric
+7130 - Utilities - Gas
+7140 - Utilities - Water & Sewer
+7150 - Utilities - Telephone
+7160 - Utilities - Internet
+7170 - Property Taxes
+7180 - Building Maintenance & Repairs
+7190 - Janitorial Services
+7200 - Office Supplies
+7210 - Postage & Shipping
+7220 - Printing & Reproduction
+7230 - Computer Supplies
+7240 - Software Subscriptions
+7250 - Office Equipment Maintenance
+7300 - Accounting Fees
+7310 - Audit Fees
+7320 - Legal Fees
+7330 - Consulting Fees
+7340 - IT Services & Support
+7350 - Professional Development
+7400 - General Liability Insurance
+7410 - Professional Liability Insurance
+7420 - Property Insurance
+7430 - Vehicle Insurance
+7440 - Health Insurance
+7450 - Bank Service Charges
+7460 - Merchant Account Fees
+7470 - Finance Charges
+7500 - Business Licenses & Permits
+7510 - Business Taxes & Fees
+7520 - Franchise Taxes
+7550 - Vehicle Fuel
+7560 - Vehicle Maintenance & Repairs
+7570 - Vehicle Registration & Licensing
+7580 - Travel - Airfare
+7590 - Travel - Lodging
+7595 - Travel - Meals & Entertainment
+7750 - Dues & Subscriptions
+7760 - Donations & Contributions
+7770 - Loss on Sale of Assets
+7780 - Penalties & Fines
+7790 - Miscellaneous Expenses
+8100 - Other Expenses
+7600 - Depreciation - Buildings
+7610 - Depreciation - Equipment
+7620 - Depreciation - Vehicles
+7630 - Depreciation - Furniture & Fixtures
+7640 - Depreciation - Computer Equipment
+7650 - Amortization - Intangible Assets
+7660 - Amortization - Leasehold Improvements
+7700 - Interest Expense - Mortgage
+7710 - Interest Expense - Line of Credit
+7720 - Interest Expense - Equipment Loans
+7730 - Interest Expense - Credit Cards
+7740 - Interest Expense - Other
+9000 - Federal Income Tax Expense
+9010 - State Income Tax Expense
+9020 - Local Income Tax Expense
+9030 - Deferred Tax Expense
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

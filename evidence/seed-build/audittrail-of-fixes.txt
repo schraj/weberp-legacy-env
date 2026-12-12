@@ -1,0 +1,47 @@
++---------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| transactiondate     | userid | querystring                                                                                                                                                                                        |
++---------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 2026-12-09 10:00:00 | admin  | INSERT INTO chartmaster (
+						accountcode,
+						accountname,
+						group_)
+					VALUES (
+						1,
+						'Default Sales/Discounts',
+						'Sales'
+						)                                        |
+| 2026-12-09 10:00:00 | admin  | INSERT INTO salesglpostings (
+						area,
+						stkcat,
+						salestype,
+						salesglcode,
+						discountglcode)
+				VALUES ('AN',
+					'ANY',
+					'AN',
+					1,
+					1)                         |
+| 2026-12-09 10:00:00 | admin  | UPDATE salesglpostings SET salesglcode = '4000',
+										discountglcode = '4110',
+										area = 'AN',
+										stkcat = 'ANY',
+										salestype = 'AN'
+				WHERE salesglpostings.id = '1' |
+| 2026-12-09 10:00:00 | admin  | INSERT INTO cogsglpostings (	area,
+											stkcat,
+											salestype,
+											glcode)
+									VALUES ('AN',
+											'ANY',
+											'AN',
+											'1')                           |
+| 2026-12-09 10:00:00 | admin  | UPDATE cogsglpostings SET
+						glcode = '5000',
+						area = 'AN',
+						stkcat = 'ANY',
+						salestype='AN'
+				WHERE id ='1'                                                                   |
+| 2026-12-09 10:00:00 | admin  | UPDATE taxcategories
+						SET taxcatname='Freight'
+						WHERE taxcatname LIKE 'Freight & Shipping'                                                                                               |
++---------------------+--------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+

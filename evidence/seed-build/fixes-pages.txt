@@ -1,0 +1,1 @@
+seed fixes made through pages: sales posting rule, cost-of-sales posting rule, tax category 5

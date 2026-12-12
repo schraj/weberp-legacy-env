@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>WebERP Installation Wizard</title>
+		<link rel="icon" href="../favicon.ico" type="image/x-icon" />
+		<link rel="stylesheet" type="text/css" href="installer.css" />
+	</head>
+<body>
+<div class="wizard">
+		<header>WebERP Installation Wizard</header>
+		<img id="main_icon" src="images/installer.png" />
+<form method="post" action="/install/index.php?Page=3">
+		<fieldset>
+			<legend>Database settings</legend>
+			<div class="page_help_text">
+				<p>Please enter your database information below.<br />
+				</p>
+			</div>
+			<ul>
+				<field>
+					<label for="dbms">DBMS Driver: </label>
+					<select name="dbms"><option value="mysqli" selected="selected">MYSQLI</option><option value="mariadb">MariaDB</option></select>
+					<fieldhelp>Select the Database Management System you are using</fieldhelp>
+				</field>
+				<field>
+					<label for="HostName">Host Name: </label>
+					<input type="text" name="HostName" id="HostName" required="required" value="db" placeholder="Enter database host name" />
+					<fieldhelp>Commonly: localhost or 127.0.0.1</fieldhelp>
+				</field>
+				<field>
+					<label for="Port">Database Port: </label>
+					<input type="text" name="Port" id="Port" required="required" value="3306" maxlength="16" placeholder="The database port" />
+					<fieldhelp>The port to use to connect to the database.</fieldhelp>
+				</field>
+				<field>
+					<label for="Database">Database Name: </label>
+					<input type="text" name="Database" id="Database" required="required" value="weberp" maxlength="32" placeholder="The database name" />
+					<fieldhelp>If your user name below does not have permissions to create a database then this database must be created and empty.</fieldhelp>
+				</field>
+				<!-- DB prefix is not handled at all atm...
+				<field>
+					<label for="Prefix">Database Prefix - Optional: </label>
+					<input type="text" name="Prefix" size="25" placeholder="Useful with shared hosting" pattern="^[A-Za-z0-9$]+_$" />&#160;
+					<fieldhelp>Optional: in the form of prefix_</fieldhelp>
+				</field>
+				-->
+				<field>
+					<label for="UserName">Database User Name:</label>
+					<input type="text" name="UserName" id="UserName" value="weberp" placeholder="A valid database user name" maxlength="32" required="required" />&#160;
+					<fieldhelp>If this user does not have permission to create databases, then the database entered above must exist and be empty.</fieldhelp>
+				</field>
+				<field>
+					<label for="Password">Password: </label>
+					<input type="password" name="Password" placeholder="Database user password" value="weberp-pw" />
+					<fieldhelp>Enter the database user password if one exists</fieldhelp>
+				</field>
+			</ul><input type="submit" id="save" name="test" value="Save details and test the connection" /><img class="result_icon" src="images/valid.png" />Database connection working</fieldset>
+	</form>
+<footer>
+<div class="nav_button">
+			<a href="index.php?Page=4">Next</a>
+				<img src="images/right.png"  style="float:right">
+		</div><div class="nav_button">
+			<a href="index.php?Page=2">Previous</a>
+				<img src="images/left.png" style="float:left">
+		</div>			</footer>
+		</div>
+	</body>
+</html>

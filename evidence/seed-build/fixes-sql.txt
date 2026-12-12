@@ -1,0 +1,4 @@
+prices	min_enddate	max_enddate
+12000	9999-12-31	9999-12-31
+confname	confvalue
+UpdateCurrencyRatesDaily	0

@@ -1,0 +1,11 @@
+== per-table changes: table  -removed  +added
+audittrail             -0   +3
+salesorderdetails      -0   +1
+salesorders            -0   +1
+sessions               -1   +1
+systypes               -1   +1
+
++ INSERT INTO `salesorderdetails` VALUES (0,1,'FOOD-0002',0,697.05,3,0,0,'1000-01-01 00:00:00',0,'','2026-12-14','',0);
++ INSERT INTO `salesorders` VALUES (1,'CUST007','BR2','',NULL,'','2026-12-09','GV',7,'6254 Market St','','Tulsa','OK','68392','','555-9182','james@victoryproductsretail.com','Victory Products Retail - Branch 2',1,0,'MAIN','2026-12-09','2026-12-09',0,'1000-01-01',0,'2026-12-09',0,'SLS2',NULL);
+- INSERT INTO `systypes` VALUES (30,'Sales Order',0);
++ INSERT INTO `systypes` VALUES (30,'Sales Order',1);

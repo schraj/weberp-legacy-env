@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>WebERP Installation Wizard</title>
+		<link rel="icon" href="../favicon.ico" type="image/x-icon" />
+		<link rel="stylesheet" type="text/css" href="installer.css" />
+	</head>
+<body>
+<div class="wizard">
+		<header>WebERP Installation Wizard</header>
+		<img id="main_icon" src="images/installer.png" />
+<form method="post" action="/install/index.php?Page=4">
+		<fieldset>
+			<legend>Administrator account settings</legend>
+			<div class="page_help_text">
+				<p>Please enter your administrator account details below.<br />
+				</p>
+				<p>The default user name is <b><i>admin</i></b> which you can change below.</p>
+			</div>
+			<ul>
+				<field>
+					<label for="adminaccount">User Name: </label>
+					<input type="text" name="adminaccount" value="admin" />
+				</field>
+				<field>
+					<label for="Email">Email Address: </label>
+					<input type="email" name="Email" value="admin@example.invalid" />
+					<fieldhelp>For example: admin@yoursite.com</fieldhelp>
+				</field>
+				<field>
+					<label for="webERPPassword">Password: </label>
+					<input type="password" name="webERPPassword" required="required" value="weberp-admin1" />
+				</field>
+				<field>
+					<label for="PasswordConfirm">Re-enter Password: </label>
+					<input type="password" name="PasswordConfirm" required="required" value="weberp-admin1" />
+				</field>
+			</ul><input type="submit" id="save" name="test" value="Save admin account details" /><img class="result_icon" src="images/valid.png" />Information saved successfully</fieldset>
+	</form>
+<footer>
+<div class="nav_button">
+			<a href="index.php?Page=5">Next</a>
+				<img src="images/right.png"  style="float:right">
+		</div><div class="nav_button">
+			<a href="index.php?Page=3">Previous</a>
+				<img src="images/left.png" style="float:left">
+		</div>			</footer>
+		</div>
+	</body>
+</html>

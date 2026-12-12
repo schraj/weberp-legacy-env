@@ -1,0 +1,30 @@
+http://127.0.0.1:18490/TaxCategories.php
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Tax Categories
+×
+SUCCESS Report : Tax category name changed
+
+ Tax Category Maintenance
+
+Tax Category	 
+Standard Taxable	Edit	Delete
+Luxury Items	Edit	Delete
+Food & Groceries	Edit	Delete
+Tax Exempt	Edit	Delete
+Freight	 	 
+Services	Edit	Delete
+Digital Goods	Edit	Delete
+Create Tax Category
+Tax Category Name:
+Tax Authorities and Rates Maintenance
+Tax Group Maintenance
+Dispatch Tax Province Maintenance
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

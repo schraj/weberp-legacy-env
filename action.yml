@@ -1,0 +1,50 @@
+name: webERP legacy environment
+description: >
+  Runs webERP v5.0.1 (PHP 8.3, Apache, MariaDB 11.4) in Docker on an ubuntu-latest runner, seeded with the
+  demo data plus three fixes, on a fixed clock (Wednesday 9 December 2026, 10:00), with Mailpit catching all mail.
+inputs:
+  legacy-repository:
+    description: owner/name of the repository holding the webERP source.
+    default: schraj/weberp-legacy
+  legacy-ref:
+    description: Branch, tag or commit of the webERP source. The seed was made from this commit (tag v5.0.1).
+    default: 66e8735ee1f6eedf3dd71ef8807d504bc1859710
+  smoke:
+    description: Run scripts/smoke.sh (liveness check only) at the end; the step fails if any check fails.
+    default: 'true'
+outputs:
+  base-url:
+    description: webERP (Apache on port 18490). Company weberp, user admin, password weberp-admin1.
+    value: http://127.0.0.1:18490
+  mail-url:
+    description: Mailpit web UI and API (/api/v1/messages); everything webERP sends is captured here.
+    value: http://127.0.0.1:18492
+  db-port:
+    description: MariaDB on 127.0.0.1. Read-only user weberp_ro, password weberp-ro, database weberp.
+    value: '18491'
+runs:
+  using: composite
+  steps:
+    - name: Application source
+      shell: bash
+      env:
+        LEGACY_REPOSITORY: ${{ inputs.legacy-repository }}
+        LEGACY_REF: ${{ inputs.legacy-ref }}
+      run: |
+        set -euo pipefail
+        dir="$RUNNER_TEMP/weberp-legacy"
+        rm -rf "$dir"
+        git clone --quiet "https://github.com/$LEGACY_REPOSITORY.git" "$dir"
+        git -C "$dir" checkout --quiet "$LEGACY_REF"
+        echo "LEGACY_DIR=$dir" >> "$GITHUB_ENV"
+        echo "Source: $LEGACY_REPOSITORY @ $(git -C "$dir" rev-parse HEAD)"
+    - name: Start containers
+      shell: bash
+      run: docker compose -f "$GITHUB_ACTION_PATH/compose.yml" up -d --build --wait
+    - name: Seed
+      shell: bash
+      run: sh "$GITHUB_ACTION_PATH/scripts/reset.sh"
+    - name: Smoke
+      if: inputs.smoke == 'true'
+      shell: bash
+      run: sh "$GITHUB_ACTION_PATH/scripts/smoke.sh"

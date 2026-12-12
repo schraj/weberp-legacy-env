@@ -1,0 +1,24 @@
+http://127.0.0.1:18490/SelectOrderItems.php?identifier=1796810400
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Select Order Items
+
+ Enter an Order or Quotation : Search for the Customer Branch.
+
+Orders/Quotations are placed against the Customer Branch. A Customer may have several Branches.
+Part of the Customer Branch Name:
+Enter a text extract of the customer's name, then click Search Now to find customers matching the entered name
+OR Part of the Customer Branch Code:
+OR Part of the Branch Phone Number:
+ 
+Customer	Branch	Contact	Phone	Fax
+Victory Products Retail		James Davis	555-9182	555-9843
+Victory Products Retail		John Jones	555-2009	555-8064
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

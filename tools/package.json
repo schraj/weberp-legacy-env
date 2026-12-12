@@ -1,0 +1,9 @@
+{
+  "name": "weberp-target-tools",
+  "private": true,
+  "type": "module",
+  "description": "Browser scripts for the webERP legacy environment (walk.mjs, seed-fixes.mjs).",
+  "dependencies": {
+    "playwright": "1.65.1"
+  }
+}

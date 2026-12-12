@@ -1,0 +1,11 @@
+#!/bin/sh
+# Put the prepared config.php and company folder in place and drop all PHP sessions.
+set -e
+cp /seed/config.php /app/config.php
+rm -rf /app/companies/weberp
+cp -R /seed/companies/weberp /app/companies/weberp
+# folders the installer creates empty (git does not keep empty folders)
+for d in EDI_Incoming_Orders EDI_Pending EDI_Sent pdf_append reports reportwriter; do mkdir -p "/app/companies/weberp/$d"; done
+chown -R application:application /app/config.php /app/companies/weberp
+find /tmp -maxdepth 1 -name 'sess_*' -delete 2>/dev/null || true
+echo "weberp: config.php and companies/weberp restored"

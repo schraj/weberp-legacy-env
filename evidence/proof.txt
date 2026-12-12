@@ -1,0 +1,162 @@
+### 1. Cold start: containers and volume removed, images already built
+time="2026-12-11T22:18:02-08:00" level=warning msg="Docker Compose requires buildx plugin to be installed"
+ Image weberp-target-web Building 
+ Image weberp-target-web Building 
+Sending build context to Docker daemon  1.922kB
+Step 1/12 : FROM axllent/mailpit:v1.29 AS mailpit
+ ---> 757f22b56c1d
+Step 2/12 : FROM webdevops/php-apache:8.3
+ ---> 4cb8eb92d384
+Step 3/12 : COPY --from=mailpit /mailpit /usr/local/bin/mailpit
+ ---> Using cache
+ ---> 90343c3fc3cd
+Step 4/12 : RUN printf '#!/bin/sh\nexec /usr/local/bin/mailpit sendmail -S mail:1025 "$@"\n' > /usr/sbin/sendmail && chmod +x /usr/sbin/sendmail
+ ---> Using cache
+ ---> d0850c92708a
+Step 5/12 : COPY weberp.ini /usr/local/etc/php/conf.d/zz-weberp.ini
+ ---> Using cache
+ ---> 9d59d6253ceb
+Step 6/12 : RUN apt-get update  && apt-get install -y --no-install-recommends libfaketime  && rm -rf /var/lib/apt/lists/*  && ln -s "/usr/lib/$(uname -m)-linux-gnu/faketime" /usr/local/lib/faketime
+ ---> Using cache
+ ---> bff5896155b4
+Step 7/12 : COPY 30-weberp.sh /opt/docker/provision/entrypoint.d/30-weberp.sh
+ ---> Using cache
+ ---> 38a6bb29aa04
+Step 8/12 : COPY 20-faketime.sh /opt/docker/bin/service.d/php-fpm.d/20-faketime.sh
+ ---> Using cache
+ ---> b5309bb5b799
+Step 9/12 : COPY weberp-restore-files /usr/local/bin/weberp-restore-files
+ ---> Using cache
+ ---> f8ee43bbaa17
+Step 10/12 : COPY phpdate /usr/local/bin/phpdate
+ ---> Using cache
+ ---> 78d36d101e43
+Step 11/12 : RUN chmod +x /usr/local/bin/weberp-restore-files /usr/local/bin/phpdate
+ ---> Using cache
+ ---> 5e50f51653dc
+Step 12/12 : LABEL com.docker.compose.image.builder=classic
+ ---> Using cache
+ ---> 69d22cefe87d
+Successfully built 69d22cefe87d
+Successfully tagged weberp-target-web:latest
+ Image weberp-target-web Built 
+ Image weberp-target-web Built 
+ Network weberp-target_default Creating 
+ Volume weberp-target_dbdata Creating 
+ Volume weberp-target_dbdata Creating 
+ Network weberp-target_default Creating 
+ Volume weberp-target_dbdata Created 
+ Volume weberp-target_dbdata Created 
+ Network weberp-target_default Created 
+ Network weberp-target_default Created 
+ Container weberp-target-db Creating 
+ Container weberp-target-mail Creating 
+ Container weberp-target-mail Created 
+ Container weberp-target-db Created 
+ Container weberp-target-web Creating 
+ Container weberp-target-web Created 
+ Container weberp-target-db Starting 
+ Container weberp-target-mail Starting 
+ Container weberp-target-db Started 
+ Container weberp-target-mail Started 
+ Container weberp-target-db Waiting 
+ Container weberp-target-db Healthy 
+ Container weberp-target-web Starting 
+ Container weberp-target-web Started 
+ Container weberp-target-mail Waiting 
+ Container weberp-target-db Waiting 
+ Container weberp-target-web Waiting 
+ Container weberp-target-mail Healthy 
+ Container weberp-target-db Healthy 
+ Container weberp-target-web Healthy 
+Empty database: loading the seed.
+weberp: config.php and companies/weberp restored
+webERP reset to the seed.
+ok    login page answers
+ok    PHP date() is 2026-12-09 10:00:00 (got 2026-12-09 10:00:00)
+ok    MariaDB NOW() is 2026-12-09 10:00:00 (got 2026-12-09 10:00:00)
+ok    seed: 12000 prices valid today
+ok    seed: tax category 'Freight' exists
+ok    seed: posting rules 4000 / 4110 / 5000
+ok    mail catcher API answers
+webERP: http://127.0.0.1:18490/   company weberp, user admin, password weberp-admin1
+mail:   http://127.0.0.1:18492/   database (read-only): tools/q.sh "SELECT ..."
+TIME ./start.sh: 11.7 s
+
+### 2. The fixed clock
+host (real) clock:  2026-12-12 06:18:14 UTC
+PHP date():         2026-12-09 10:00:00 Wednesday GMT
+MariaDB, application user:
++---------------------+--------------+----------------+---------------------+----------------+
+| NOW()               | CURRENT_DATE | DAYNAME(NOW()) | SYSDATE()           | CURRENT_USER() |
++---------------------+--------------+----------------+---------------------+----------------+
+| 2026-12-09 10:00:00 | 2026-12-09   | Wednesday      | 2026-12-09 10:00:00 | weberp@%       |
++---------------------+--------------+----------------+---------------------+----------------+
+MariaDB, read-only user (tools/q.sh):
++---------------------+----------------+
+| NOW()               | CURRENT_USER() |
++---------------------+----------------+
+| 2026-12-09 10:00:00 | weberp_ro@%    |
++---------------------+----------------+
+open accounting periods:
++----------+--------------------+
+| periodno | lastdate_in_period |
++----------+--------------------+
+|        1 | 2026-12-31         |
+|        2 | 2027-01-31         |
++----------+--------------------+
+
+### 3. Walk 1 (from the cold start)
+snapshot evidence/run1/snap-0-start.sql: 31562 rows
+price offered by webERP: 697.05
+order 1
+snapshot evidence/run1/snap-1-order.sql: 31567 rows
+invoice 1
+snapshot evidence/run1/snap-2-invoice.sql: 31597 rows
+mail messages caught during walk 1: 0
+
+### 4. Reset
+weberp: config.php and companies/weberp restored
+webERP reset to the seed.
+TIME scripts/reset.sh: 2.2 s
++--------+----------------+---------+------------+
+| orders | customer_trans | gl_rows | audit_rows |
++--------+----------------+---------+------------+
+|      0 |              0 |       0 |          0 |
++--------+----------------+---------+------------+
+
+### 5. Walk 2 (after the reset)
+snapshot evidence/run2/snap-0-start.sql: 31562 rows
+price offered by webERP: 697.05
+order 1
+snapshot evidence/run2/snap-1-order.sql: 31567 rows
+invoice 1
+snapshot evidence/run2/snap-2-invoice.sql: 31597 rows
+
+### 6. Compare walk 1 and walk 2
+IDENTICAL  order.diff  (11 lines)
+IDENTICAL  invoice.diff  (38 lines)
+IDENTICAL  invoice-rows.txt  (53 lines)
+IDENTICAL  result.json  (5 lines)
+page texts:
+IDENTICAL  01-after-login.txt
+IDENTICAL  02-customer-search.txt
+IDENTICAL  03-customer-selected.txt
+IDENTICAL  04-line-entered.txt
+IDENTICAL  05-delivery-details.txt
+IDENTICAL  06-order-placed.txt
+IDENTICAL  07-confirm-dispatch.txt
+IDENTICAL  08-recalculated.txt
+IDENTICAL  09-invoice-processed.txt
+whole database after the invoice (every table, including audittrail, sessions, www_users):
+319a459f0a565f7c97df1db2673c630d8efbcf0e2c6b31caa39211d7fd4fd782  evidence/run1/snap-2-invoice.sql
+3872985013092c60352af10f679f277b36d29fc6423d6c2a0c6730fcb81bdeeb  evidence/run2/snap-2-invoice.sql
+DIFFERENT  whole database: tables with differing rows (see evidence/whole-database-run1-vs-run2.diff)
+   2 sessions
+
+### 7. Mail
+mail messages caught during walk 2: 0
+bool(true)
+messages caught after one PHP mail() call: 1
+
+RESULT: the rows written by the two walks are identical.

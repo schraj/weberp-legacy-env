@@ -1,0 +1,42 @@
+http://127.0.0.1:18490/SelectOrderItems.php?identifier=1796810400
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Select Order Items
+×
+WARNING Report : Limited receiving hours
+
+
+
+ Order for customer : CUST007 Customer Name: Victory Products Retail
+
+Default Options (can be modified during order):
+Deliver To: Victory Products Retail - Branch 2 From Location: Main Warehouse
+Sales Type/Price List: Government/Institutional
+Terms: Net 30 Days
+
+ Search for Order Items
+
+Search for Order Items, Searches the database for items, you can narrow the results by selecting a stock category, or just enter a partial item description or partial item code.
+
+
+Search Stock Items
+Select a Stock Category:
+All
+Finished Goods
+Services
+Tools & Equipment
+Enter partial Description:
+OR Enter extract of the Stock Code:
+Raw material flag
+Customer Item flag
+  
+OR Upload items from csv file 
+The csv file should have exactly 2 columns, part code and quantity.
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

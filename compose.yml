@@ -1,0 +1,72 @@
+# webERP v5.0.1 legacy environment: web (PHP 8.3 + Apache) and database (MariaDB 11.4), both on a fixed clock.
+# PHP: libfaketime. MariaDB: every application session starts with SET timestamp (init-connect).
+# Mailpit catches any mail. Everything is named weberp-target-*; host ports 18490-18492.
+name: weberp-target
+
+# The frozen instant, in UTC: Wednesday 9 December 2026, 10:00:00. Both services read WEBERP_FAKETIME.
+
+services:
+  db:
+    image: mariadb:11.4
+    container_name: weberp-target-db
+    # Fixed clock: init-connect runs for every connecting user without SUPER (the application user and the
+    # read-only user), so NOW(), CURRENT_DATE and column defaults all return the frozen instant.
+    # root is exempt and sees the real clock; only the reset and seed scripts use root.
+    command:
+      - "--init-connect=SET timestamp=UNIX_TIMESTAMP('${WEBERP_FAKETIME:-2026-12-09 10:00:00}')"
+      - "--sysdate-is-now=1"
+    environment:
+      TZ: UTC
+      MARIADB_ROOT_PASSWORD: weberp-root
+      MARIADB_DATABASE: weberp
+      MARIADB_USER: weberp
+      MARIADB_PASSWORD: weberp-pw
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./db/initdb:/docker-entrypoint-initdb.d:ro    # creates the read-only user (first start only)
+      - ./seed:/seed:ro                               # the seed dump, loaded by scripts/reset.sh
+    ports:
+      - "127.0.0.1:18491:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  web:
+    build: ./web
+    image: weberp-target-web
+    container_name: weberp-target-web
+    depends_on:
+      db: {condition: service_healthy}
+      mail: {condition: service_started}
+    environment:
+      # "@" = the clock starts at this instant when php-fpm starts. "i0.0000001" = from there it moves only
+      # by a tenth of a microsecond per clock read, never with real time. A fully frozen clock is not usable:
+      # PHP's uniqid() (webERP calls it on every form) loops until the microsecond changes.
+      FAKETIME: "@${WEBERP_FAKETIME:-2026-12-09 10:00:00} i0.0000001"
+      TZ: UTC
+      WEB_DOCUMENT_ROOT: /app
+      OTEL_SDK_DISABLED: "true"
+      WEBERP_SEED_MODE: ${WEBERP_SEED_MODE:-run}   # "build" = no prepared config.php (seed/build-seed.sh only)
+    volumes:
+      - ${LEGACY_DIR:-../legacy}:/legacy:ro   # webERP source, never written; copied to /app inside the container
+      - ./seed:/seed:ro                       # prepared config.php and company folder
+    ports:
+      - "127.0.0.1:18490:80"
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "-o", "/dev/null", "http://localhost/favicon.ico"]   # a static file: up before the database is seeded
+      interval: 2s
+      timeout: 5s
+      retries: 60
+
+  mail:
+    image: axllent/mailpit:v1.29
+    container_name: weberp-target-mail
+    ports:
+      - "127.0.0.1:18492:8025"    # web UI and API (/api/v1/messages); SMTP only inside the compose network
+    environment:
+      MP_MAX_MESSAGES: 1000
+
+volumes:
+  dbdata:

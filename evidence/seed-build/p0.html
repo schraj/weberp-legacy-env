@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+		<title>WebERP Installation Wizard</title>
+		<link rel="icon" href="../favicon.ico" type="image/x-icon" />
+		<link rel="stylesheet" type="text/css" href="installer.css" />
+	</head>
+<body>
+<div class="wizard">
+		<header>WebERP Installation Wizard</header>
+		<img id="main_icon" src="images/installer.png" />
+<h1>Welcome to the webERP installer</h1><section class="installer_about"><form id="installation" action="/install/index.php" method="post">
+		<label for="Language">Language:&#160;</label>
+		<select id="Language" name="Language" onchange="document.getElementById('installation').submit()"><option value="ar_EG.utf8" >مصرى</option><option value="cs_CZ.utf8" >Čeština</option><option value="de_DE.utf8" >Deutsch</option><option value="el_GR.utf8" >Ελληνικά</option><option value="en_GB.utf8" selected="selected">English United Kingdom</option><option value="en_IN.utf8" >English India</option><option value="en_US.utf8" >English United States</option><option value="es_ES.utf8" >Español</option><option value="et_EE.utf8" >Eesti</option><option value="fa_IR.utf8" >فارسی</option><option value="fi_FI.utf8" >Suomi</option><option value="fr_CA.utf8" >Français Canada</option><option value="fr_FR.utf8" >Français</option><option value="he_IL.utf8" >עברית</option><option value="hi_IN.utf8" >हिन्दी, हिंदी</option><option value="hr_HR.utf8" >Hrvatski</option><option value="hu_HU.utf8" >Magyar</option><option value="id_ID.utf8" >Bahasa Indonesia</option><option value="it_IT.utf8" >Italiano</option><option value="ja_JP.utf8" >日本語</option><option value="ko_KR.utf8" >한국어</option><option value="lv_LV.utf8" >Latviešu</option><option value="mr_IN.utf8" >मराठी</option><option value="nl_NL.utf8" >Nederlands</option><option value="pl_PL.utf8" >Polski</option><option value="pt_BR.utf8" >Português Brasil</option><option value="pt_PT.utf8" >Português</option><option value="ro_RO.utf8" >Română</option><option value="ru_RU.utf8" >Русский</option><option value="sq_AL.utf8" >Shqip</option><option value="sv_SE.utf8" >Svenska</option><option value="sw_KE.utf8" >Kiswahili</option><option value="tr_TR.utf8" >Qırımtatarca</option><option value="vi_VN.utf8" >Tiếng Việt</option><option value="zh_CN.utf8" >中文简体</option><option value="zh_HK.utf8" >正體中文  香港特別行政區</option><option value="zh_TW.utf8" >正體中文  中國臺灣</option></select>
+	</form><p>For this installation to work, you need to be running PHP and mysql on your server</p><p>You will also need the following PHP extensions to be installed</p><ol>
+		<li>php-gd - A graphics extension</li>
+		<li>php-intl - For translations to work</li>
+		<li>php-mbstring - An extension to provide multi-byte string functionality</li>
+		<li>php-mysql - Extension to provide connectivity with the database</li>
+		<li>php-xml - Used to decode xml files</li>
+		<li>php-zip - For compression functionality</li>
+	</ol><p>These are all standard extensions, but if you are using an external web hosting company then check with them that they have the correct extensions installed.</p></section>
+<footer>
+<div class="nav_button">
+			<a href="index.php?Page=1">Next</a>
+				<img src="images/right.png"  style="float:right">
+		</div>			</footer>
+		</div>
+	</body>
+</html>

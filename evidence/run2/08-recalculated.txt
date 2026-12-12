@@ -1,0 +1,46 @@
+http://127.0.0.1:18490/ConfirmDispatch_Invoice.php?identifier=1796810400
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Confirm Dispatches and Invoice An Order
+×
+WARNING Report : Limited receiving hours
+
+ Confirm Dispatch and Invoice
+
+Customer Code	CUST007
+Customer Name	Victory Products Retail
+Invoice amounts stated in	USD - United States dollar
+
+
+Item Code	Item Description	Ordered	Units	Already
+Sent	This Dispatch	Price	Discount	Total
+Excl Tax	Tax Authority	Tax %	Tax Amount	Total
+Incl Tax
+FOOD-0002	Commercial Pasta	3	box	0		697.05	0.00%	2,091.15	California Sales Tax		151.61	2,242.76
+Order Freight Cost	0.00	Charge Freight Cost ex Tax		California Sales Tax		0.00	0.00
+Invoice Totals	
+2,091.15
+		
+151.61
+	
+2,242.76
+
+
+Invoice Details
+Date On Invoice:
+Consignment Note Ref:
+No Of Packages in Delivery:
+Action For Balance:
+Automatically put balance on back order
+Cancel any quantities not delivered
+Invoice Text:
+Internal Comments:
+ 
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

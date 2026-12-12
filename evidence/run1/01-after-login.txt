@@ -1,0 +1,73 @@
+http://127.0.0.1:18490/index.php
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Main Menu     AAA     Theme:
+Aguapop
+Arc-dark
+Default
+Fluid
+Fresh
+Gel
+Professional
+Silverwolf
+Wood
+Xenos
+Sales
+Receivables
+Purchases
+Payables
+Inventory
+Manufacturing
+General Ledger
+Asset Manager
+Petty Cash
+Setup
+Utilities
+Transactions
+• New Sales Order or Quotation
+• Enter Counter Sales
+• Enter Counter Returns
+• Generate/Print Picking Lists
+• Outstanding Sales Orders/Quotations
+• Special Order
+• Recurring Order Template
+• Process Recurring Orders
+• Maintain Picking Lists
+Inquiries and Reports
+• Sales Order Inquiry
+• Print Price Lists
+• Order Status Report
+• Orders Invoiced Reports
+• Daily Sales Inquiry
+• Sales By Sales Type Inquiry
+• Sales By Category Inquiry
+• Sales By Category By Item Inquiry
+• Sales Analysis Reports
+• Sales Graphs
+• Top Sellers Inquiry
+• Order Delivery Differences Report
+• Delivery In Full On Time (DIFOT) Report
+• Sales Order Detail Or Summary Inquiries
+• Top Sales Items Report
+• Top Customers Inquiry
+• Worst Sales Items Report
+• Sales With Low Gross Profit Report
+• Sell Through Support Claims Report
+• Sales to Customers
+• Sales Commission Reports
+Standard Reports and Forms
+There are no reports to show!
+Custom Reports
+There are no reports to show!
+Maintenance
+• Create Contract
+• Select Contract
+• Sell Through Support Deals
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

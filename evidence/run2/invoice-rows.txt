@@ -1,0 +1,53 @@
+== debtortrans
+id	transno	type	debtorno	branchcode	trandate	inputdate	prd	settled	reference	tpe	order_	rate	ovamount	ovgst	ovfreight	ovdiscount	diffonexch	alloc	invtext	shipvia	edisent	consignment	packages	salesperson	balance
+1	1	10	CUST007	BR2	2026-12-09	2026-12-09 10:00:00	1	0		GV	1	1	2091.15	151.61	0	0	0	0		7	0		1	SLS2	2242.76
+
+== debtortranstaxes
+debtortransid	taxauthid	taxamount
+1	2	151.608375
+
+== gltrans
+counterindex	type	typeno	chequeno	trandate	periodno	account	narrative	amount	jobref
+1	10	1	0	2026-12-09	1	5000	CUST007 - FOOD-0002 x 3 @ 447.3252	1341.978375	
+2	10	1	0	2026-12-09	1	1430	CUST007 - FOOD-0002 x 3 @ 447.3252	-1341.98	
+3	10	1	0	2026-12-09	1	4000	CUST007 - FOOD-0002 x 3 @ 697.05	-2091.15	
+4	10	1	0	2026-12-09	1	1100	CUST007	2242.76	
+5	10	1	0	2026-12-09	1	2300	CUST007	-151.608375	
+
+== gltotals
+account	period	amount
+1100	1	2242.76
+1430	1	-1341.98
+2300	1	-151.608375
+4000	1	-2091.15
+5000	1	1341.978375
+
+== stockmoves
+stkmoveno	stockid	type	transno	loccode	trandate	userid	debtorno	branchcode	price	prd	reference	qty	discountpercent	standardcost	show_on_inv_crds	newqoh	hidemovt	narrative
+1	FOOD-0002	10	1	MAIN	2026-12-09	admin	CUST007	BR2	697.05000	1	1	-3	0	447.3252	1	897	0	
+
+== stockmovestaxes
+stkmoveno	taxauthid	taxrate	taxontax	taxcalculationorder
+1	2	0.0725	0	0
+
+== locstock
+loccode	stockid	quantity	reorderlevel	bin
+MAIN	FOOD-0002	897	225	A13-1
+
+== salesorders
+orderno	debtorno	branchcode	customerref	buyername	comments	orddate	ordertype	shipvia	deladd1	deladd2	deladd3	deladd4	deladd5	deladd6	contactphone	contactemail	deliverto	deliverblind	freightcost	fromstkloc	deliverydate	confirmeddate	printedpackingslip	datepackingslipprinted	quotation	quotedate	poplaced	salesperson	internalcomment
+1	CUST007	BR2		NULL	 Inv 1	2026-12-09	GV	7	6254 Market St		Tulsa	OK	68392		555-9182	james@victoryproductsretail.com	Victory Products Retail - Branch 2	1	0	MAIN	2026-12-09	2026-12-09	0	1000-01-01	0	2026-12-09	0	SLS2	
+
+== salesorderdetails
+orderlineno	orderno	stkcode	qtyinvoiced	unitprice	quantity	estimate	discountpercent	actualdispatchdate	completed	narrative	itemdue	poline	linenetprice
+0	1	FOOD-0002	3	697.05	3	0	0	2026-12-09 00:00:00	1		2026-12-14		2091.1499999999996
+
+== salesanalysis
+typeabbrev	periodno	amt	cost	cust	custbranch	qty	disc	stockid	area	budgetoractual	salesperson	stkcategory	id
+GV	1	2091.15	1341.98	CUST007	BR2	3	0	FOOD-0002	STH	1	SLS2	FGOOD	1
+
+== systypes
+typeid	typename	typeno
+10	Sales Invoice	1
+30	Sales Order	1
+

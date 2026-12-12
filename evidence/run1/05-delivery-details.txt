@@ -1,0 +1,278 @@
+http://127.0.0.1:18490/DeliveryDetails.php?identifier=1796810400
+
+ Administrator
+Commonly used scripts
+Search Customers
+Search Inventory Items
+Search Suppliers
+
+Order Delivery Details
+×
+INFORMATION Message : Limited receiving hours
+
+ Delivery Details
+
+ Customer Code : CUST007
+ Customer Name : Victory Products Retail
+
+Order Summary
+Item Code	Item Description	Quantity	Unit	Price	Discount %	Total
+FOOD-0002	Commercial Pasta	3	box	697.05	0.00	2,091.15
+TOTAL Excl Tax/Freight	2,091.15
+
+
+Total Weight:	41.91	Total Volume:	199.66290
+Deliver To:
+Deliver from the warehouse at:
+East Coast Warehouse
+Main Warehouse
+Retail Store
+West Coast Warehouse
+Estimated Delivery Date:
+Quote Date:
+Confirmed Order Date:
+Delivery Address 1 (Street):
+Delivery Address 2 (Street):
+Delivery Address 3 (Suburb/City):
+Delivery Address 4 (State/Province):
+Delivery Address 5 (Postal Code):
+Country:
+Afghanistan
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Brazil
+British Virgin Islands
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Catalonia
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Colombia
+Comoros
+Congo
+Cook Islands
+Costa Rica
+Cote D Ivoire
+Croatia
+Cuba
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+East Timor (Timor-Leste)
+Ecuador
+Egypt
+El Salvador
+Eritrea
+Estonia
+Ethiopia
+European Union
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey and Alderney
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea (South)
+Kuwait
+Kyrgyzstan
+Lao People s Dem. Rep.
+Latvia
+Lebanon
+Lesotho
+Libyan Arab Jamahiriya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao, (China)
+Macedonia, TFYR
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Martinique
+Mauritania
+Mauritius
+Mexico
+Micronesia
+Moldova, Republic of
+Monaco
+Mongolia
+Montenegro
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palestinian Territory
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Poland
+Portugal
+Qatar
+Romania
+Russian Federation
+Rwanda
+Saint Kitts and Nevis
+Saint Lucia
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Singapore
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+Spain
+Sri Lanka
+St. Vincent and the Grenadines
+Sudan
+Suriname
+Swaziland
+Sweden
+Switzerland
+Syrian Arab Republic
+Taiwan
+Tajikistan
+Tanzania, United Rep. of
+Thailand
+Togo
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Virgin Islands, U.S.
+Yemen
+Zambia
+Zimbabwe
+Contact Phone Number:
+Contact Email:
+Customer Reference:
+Comments:
+Sales person:
+John Sales
+Mary Marketing
+Tom Territory
+Susan Service
+Packlist Type:
+Show Company Details/Logo
+Hide Company Details/Logo
+Charge Freight Cost ex tax:
+Freight/Shipper Method:
+Customer Pickup
+FedEx 2-Day
+FedEx Ground
+FedEx Overnight
+Freight Carrier
+UPS 2-Day Air
+UPS Ground
+UPS Next Day
+USPS Priority
+Quotation Only:
+Yes
+No
+webERP
+webERP version 5.0.1+31
+Wednesday 9 December 2026 10:00

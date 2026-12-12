@@ -1,0 +1,7 @@
+#!/bin/sh
+# Print the date and time PHP sees inside a web request (through Apache and php-fpm, like webERP).
+set -e
+f=/app/zz-clock-$$.php
+printf '<?php date_default_timezone_set("Europe/London"); echo date("Y-m-d H:i:s l T"), "\\n"; if (isset($_GET["uniqid"])) { for ($i = 0; $i < 1000; $i++) uniqid(); echo "1000 uniqid() calls done, now ", date("H:i:s"), substr(microtime(), 1, 9), "\\n"; }' > "$f"
+curl -fsS "http://localhost/$(basename "$f")${1:+?$1}"
+rm -f "$f"

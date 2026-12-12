@@ -1,0 +1,29 @@
+name: selftest
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+concurrency:
+  group: selftest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start timer
+        run: echo "ACTION_START=$(date +%s)" >> "$GITHUB_ENV"
+      - name: webERP legacy environment
+        id: env
+        uses: ./
+      - name: Action duration
+        run: |
+          s=$(( $(date +%s) - ACTION_START ))
+          echo "Action took ${s} s"
+          echo "### Action took ${s} s" >> "$GITHUB_STEP_SUMMARY"
+          echo "base-url=${{ steps.env.outputs.base-url }} mail-url=${{ steps.env.outputs.mail-url }}"
+      - name: Reset again
+        run: sh scripts/reset.sh
+      - name: Smoke again
+        run: sh scripts/smoke.sh
